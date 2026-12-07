@@ -121,6 +121,47 @@ For one half alone:
     '("v" "Review" diff-review-magit-commits)))
 ```
 
+## GitHub
+
+A branch's review can go to its pull request, and come back, through the
+[gh](https://cli.github.com) command line tool, logged in with `gh auth
+login`:
+
+| Command                          | What it does                                           |
+|----------------------------------|--------------------------------------------------------|
+| `M-x diff-review-github-push`    | post what the pull request has not seen of the review  |
+| `M-x diff-review-github-pull`    | bring the pull request's threads and verdict in        |
+| `M-x diff-review-github-payload` | show the review push would post, as GitHub's JSON      |
+
+Push posts the new threads and the verdict as one review: `A` approves,
+`C` requests changes, and with neither it is a comment. Then it posts the
+new replies and syncs the resolved marks, so `C-c _ r` and `C-c _ x` answer
+and resolve threads on GitHub too. A thread GitHub cannot pin to the diff,
+outdated or outside its hunks, and a comment on the review as a whole, go in
+the review's body.
+
+Pull brings the threads with their replies and resolved marks, the bodies of
+the reviews and the conversation as comments on the review, and the latest
+approval or change request as the verdict. Nothing is posted or brought in
+twice: the file keeps GitHub's ids under `github` keys.
+
+The pull request is the one with the branch's tip, found once and recorded;
+`C-u` asks for its number. The review is GitHub's own, the body of
+`POST /repos/OWNER/REPO/pulls/N/reviews`, so the payload can be posted by
+hand as well:
+
+```json
+{"commit_id": "<the tip>",
+ "event": "REQUEST_CHANGES",
+ "body": "**src/b.ts:3**\nOutside the diff.",
+ "comments": [{"path": "src/a.ts", "start_line": 12, "start_side": "RIGHT",
+               "line": 15, "side": "RIGHT", "body": "Retries forever."}]}
+```
+
+```sh
+gh api repos/{owner}/{repo}/pulls/12/reviews --input payload.json
+```
+
 ## Customize
 
 Every setting has a conventional default; these are the ones worth knowing:

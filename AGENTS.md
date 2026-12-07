@@ -22,7 +22,8 @@
 ## Checks
 
 - `make check`: byte-compile without warnings, checkdoc, and the ERT tests in
-  `test/`. `diff-review.el` and its tests run with magit off the load path;
+  `test/`. `diff-review.el`, `diff-review-github.el` and their tests run
+  with magit off the load path, the GitHub ones with gh faked;
   `test/diff-review-magit-test.el` runs on its own, with magit. The tests
   build a git repository in a temp folder and drive windows in batch Emacs; a
   window change that the redisplay hook would notice is settled by calling
